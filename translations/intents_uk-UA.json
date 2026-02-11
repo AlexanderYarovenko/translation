@@ -1,1 +1,86 @@
-{\n  \"greeting\": \"Привіт! Як я можу допомогти?\",\n  \"farewell\": \"До побачення! Гарного дня!\",\n  \"questions\": {\n    \"about_product\": \"Розкажіть про продукт.\",\n    \"about_service\": \"Які послуги ви надаєте?\"\n  },\n  \"clarifications\": {\n    \"repeat\": \"Повторіть, будь ласка.\",\n    \"specific\": \"Будь ласка, уточніть.\"\n  },\n  \"responses\": {\n    \"success\": \"Дякуємо! Ваш запит успішно оброблено.\",\n    \"error\": \"Виникла помилка. Спробуйте ще раз. Код помилки: {error_code}.\"\n  }\n}
+{
+    "AllowAccess": {
+        "phrases": [
+            "дозволити доступ для {userName}",
+            "дозволити доступ для {userName} на {duration}",
+            "дозволити користувача {userName}",
+            "дозволити користувача {userName} на {duration}",
+            "підключити користувача {userName}",
+            "підключити користувача {userName} на {duration}"
+        ],
+        "question": "Ви хочете дозволити доступ користувачу?",
+        "parameters": {
+            "userName": {
+                "required": true,
+                "type": "AMAZON.FirstName",
+                "clarification": "Для якого користувача слід дозволити доступ?"
+            },
+            "duration": {
+                "required": true,
+                "type": "AMAZON.DURATION",
+                "clarification": "На який час слід дозволити?"
+            }
+        },
+        "requests": [
+            {
+                "call": {
+                    "command": "Device.X_INANGO_Users.AllowAccess()",
+                    "input_args": {
+                        "Username": "{{.in.userName}}",
+                        "Duration": "{{.in.duration}}"
+                    }
+                }
+            }
+        ],
+        "response": {
+            "success": "Inango chat дозволив доступ для користувача {{.in.userName}}",
+            "failure": {
+                "7802": "Користувача {{.in.userName}} не знайдено",
+                "7803": "Пристрій {{.in.device}} не знайдено",
+                "*:": "Не вдалося дозволити доступ для користувача {{.in.userName}}. Будь ласка, спробуйте пізніше."
+            }
+        }
+    },
+    "DenyAccess": {
+        "phrases": [
+            "заборонити доступ для {userName}",
+            "заборонити доступ для {userName} на {duration}",
+            "заборонити користувача {userName}",
+            "заборонити користувача {userName} на {duration}",
+            "відключити користувача {userName}",
+            "відключити користувача {userName} на {duration}"
+        ],
+        "question": "Чи потрібно обмежити доступ для користувача?",
+        "parameters": {
+            "userName": {
+                "required": true,
+                "type": "AMAZON.FirstName",
+                "clarification": "Для якого користувача слід заборонити доступ?"
+            },
+            "duration": {
+                "required": true,
+                "type": "AMAZON.DURATION",
+                "clarification": "На який час слід заборонити?"
+            }
+        },
+        "requests": [
+            {
+                "call": {
+                    "command": "Device.X_INANGO_Users.DenyAccess()",
+                    "input_args": {
+                        "Username": "{{.in.userName}}",
+                        "Duration": "{{.in.duration}}"
+                    }
+                }
+            }
+        ],
+        "response": {
+            "success": "Inango chat заборонив доступ для користувача {{.in.userName}}",
+            "failure": {
+                "7802": "Користувача {{.in.userName}} не знайдено",
+                "7803": "Пристрій {{.in.device}} не знайдено",
+                "*:": "Не вдалося заборонити доступ для користувача {{.in.userName}}. Будь ласка, спробуйте пізніше."
+            }
+        }
+    }
+}
